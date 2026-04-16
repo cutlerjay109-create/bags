@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bags AI Launch Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-zinc-950 text-white min-h-screen">
+  <div class="max-w-2xl mx-auto p-8">
+    <h1 class="text-4xl font-bold text-center mb-2">Bags AI Launch Assistant</h1>
+    <p class="text-center text-zinc-400 mb-10">Turn any idea into a launch-ready token in seconds</p>
+
+    <div class="bg-zinc-900 rounded-2xl p-8">
+      <textarea id="ideaInput" rows="4" 
+        class="w-full bg-zinc-800 border border-zinc-700 rounded-xl p-4 text-lg focus:outline-none focus:border-blue-500"
+        placeholder="Describe your project idea... e.g. Nigerian jollof rice meme coin that rewards street food vendors"></textarea>
+
+      <button onclick="generateIdea()" 
+        class="mt-6 w-full bg-blue-600 hover:bg-blue-700 py-4 rounded-xl font-semibold text-lg transition">
+        ✨ Generate with AI
+      </button>
+    </div>
+
+    <div id="result" class="hidden mt-8 bg-zinc-900 rounded-2xl p-8 space-y-6">
+      <div>
+        <h3 class="text-sm uppercase tracking-widest text-zinc-500 mb-1">Project Name</h3>
+        <p id="name" class="text-2xl font-bold"></p>
+      </div>
+      <div>
+        <h3 class="text-sm uppercase tracking-widest text-zinc-500 mb-1">Ticker</h3>
+        <p id="ticker" class="text-xl font-mono"></p>
+      </div>
+      <div>
+        <h3 class="text-sm uppercase tracking-widest text-zinc-500 mb-1">Description</h3>
+        <p id="description" class="text-zinc-300 leading-relaxed"></p>
+      </div>
+      <div>
+        <h3 class="text-sm uppercase tracking-widest text-zinc-500 mb-1">Icon Prompt</h3>
+        <p id="iconPrompt" class="text-zinc-400 italic bg-zinc-800 p-3 rounded-lg"></p>
+      </div>
+      <div>
+        <h3 class="text-sm uppercase tracking-widest text-zinc-500 mb-1">Tweet Copy</h3>
+        <p id="tweet" class="text-zinc-300 bg-zinc-800 p-4 rounded-lg"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    async function generateIdea() {
+      const input = document.getElementById('ideaInput').value.trim();
+      if (!input) {
+        alert("Please enter an idea first!");
+        return;
+      }
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.classList.remove('hidden');
+      
+      // For now, we'll use a placeholder. Later we'll connect real AI (Claude/Grok)
+      document.getElementById('name').textContent = "Loading...";
+      document.getElementById('ticker').textContent = "Loading...";
+      // ... (we'll fill the rest soon)
+
+      // Temporary demo output so you can see it working
+      setTimeout(() => {
+        document.getElementById('name').textContent = "JollofKing";
+        document.getElementById('ticker').textContent = "$JOLLOF";
+        document.getElementById('description').textContent = "The ultimate meme coin celebrating Nigerian jollof rice. Every trade rewards real street food vendors across Nigeria.";
+        document.getElementById('iconPrompt').textContent = "Vibrant cartoon plate of steaming jollof rice with Nigerian flag colors, spicy peppers, and a crown, in modern meme style";
+        document.getElementById('tweet').textContent = "Just launched $JOLLOF on @bagsapp — the meme coin that actually feeds Nigerian creators! 🍚🔥 Who’s hungry? https://bags.fm/...";
+      }, 800);
+    }
+  </script>
+</body>
+</html>
